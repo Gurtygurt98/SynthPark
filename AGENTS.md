@@ -33,9 +33,15 @@ SynthPark is a Python Agent-Based Modeling (ABM) simulation of theme park operat
 - When `src/synthpark/sim/` lands, move `mesa` from `dev` into runtime dependencies so production images can install with `uv sync --no-dev --frozen`.
 
 ## Git Workflow
-- Work on short-lived branches (`feat/...`, `fix/...`, `exp/...`); never commit directly to `main` once past initial scaffolding.
+- Strategy: **trunk-based development + tags** on GitHub. `main` is the always-deployable trunk and production source of truth; staging deploys continuously from `main`; production deploys only from `v*` release tags on commits already validated in staging. Hotfixes branch from `main`, go through a PR, and ship as a new tag.
+- Work on short-lived branches (`feat/...`, `fix/...`, `exp/...`, `chore/...`, `docs/...`) branched from `main`; merge via squash-merge pull request and delete the branch after merge. Never commit directly to `main` once past initial scaffolding.
+- Never push directly to `main` (or any future shared environment branch such as `test`); all changes, including hotfixes, go through a pull request. Protect `main` on GitHub: require PRs and status checks, block force-pushes and deletion, and do not merge without explicit user approval.
+- Never force-push shared branches (`main`, `test`, `release/*`).
+- Never rewrite history on shared or pushed branches (rebase, reset --hard, commit --amend, filter-branch, etc.) without asking first.
+- Ask before changing remotes, deleting branches (local or remote), or pushing to a shared branch.
+- Before committing, run `uv run ruff check . && uv run ruff format --check . && uv run pytest -q`; fix failures or report them rather than committing broken code (some checks may not exist until the relevant code lands).
 - Keep commits atomic and scoped to one concern; write imperative commit messages.
-- Never commit `.env`, credentials, API keys, large telemetry dumps, or untracked build/cache artifacts.
+- Never commit `.env`, credentials, API keys, tokens, private keys, large telemetry dumps, or untracked build/cache artifacts. `.gitignore` only blocks untracked files: if a secret is ever committed, stop, rotate it, and ask before rewriting history.
 
 ## Testing Strategy
 - Unit tests: queue math, ride state transitions, and telemetry serialization.
