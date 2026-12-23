@@ -1,0 +1,165 @@
+# SynthPark .gitignore
+#
+# Security note: .gitignore only prevents UNTRACKED files from being added.
+# If a secret was ever committed, rotate it and remove it from Git history.
+# Verify a path is ignored with: git check-ignore -v <path>
+
+# ---------------------------------------------------------------------------
+# Environment variables & secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Key material and credential files - never commit these
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+*.secrets
+secrets/
+credentials.json
+client_secret*.json
+service-account*.json
+local.settings.json
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+wheels/
+*.egg-info/
+*.egg
+*.egg-link
+.installed.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+MANIFEST
+*.manifest
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.pyre/
+*.mo
+*.pot
+instance/
+.webassets-cache
+docs/_build/
+
+# ---------------------------------------------------------------------------
+# uv
+# ---------------------------------------------------------------------------
+# pyproject.toml, uv.lock, and .python-version are intentionally committed.
+.venv/
+venv/
+env/
+.uv-cache/
+
+# ---------------------------------------------------------------------------
+# Jupyter notebooks
+# ---------------------------------------------------------------------------
+# Per AGENTS.md, notebooks themselves (*.ipynb) are tracked.
+# Only checkpoints and generated copies are ignored here.
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# ---------------------------------------------------------------------------
+# C# / .NET (Visual Studio)
+# ---------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+*.cache
+*.pdb
+*.pidb
+*.pch
+*.ilk
+*.tlog
+*.trx
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.coverage
+*.coveragexml
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# ---------------------------------------------------------------------------
+# Terraform
+# ---------------------------------------------------------------------------
+# .terraform.lock.hcl should be committed for root modules.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+plan.out
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ---------------------------------------------------------------------------
+# Build pipelines / CI artifacts
+# ---------------------------------------------------------------------------
+# Pipeline definitions (.github/workflows/, azure-pipelines.yml,
+# .gitlab-ci.yml, etc.) are source and SHOULD be committed.
+# Only generated artifacts, reports, and logs are ignored.
+artifacts/
+.artifacts/
+build-logs/
+test-results/
+test-results*.xml
+junit*.xml
+coverage/
+*.log
